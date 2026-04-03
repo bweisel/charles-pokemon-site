@@ -649,6 +649,192 @@ nav {
   margin: 16px 0;
 }
 
+/* --- Battle Info / Weakness Section --- */
+.weakness-section h4 {
+  font-size: 0.6rem;
+  color: var(--dark);
+  margin-bottom: 8px;
+}
+
+.weakness-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 8px;
+}
+
+.weakness-label {
+  font-size: 0.42rem;
+  color: #666;
+  text-transform: uppercase;
+}
+
+.weakness-label.quad-label {
+  color: var(--red);
+  font-size: 0.45rem;
+}
+
+.resist-badge {
+  opacity: 0.7;
+}
+
+/* --- Colors Section --- */
+.color-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  margin-bottom: 24px;
+}
+
+.color-swatch {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.5rem;
+  border: 3px solid var(--dark);
+  border-radius: 10px;
+  padding: 12px 16px;
+  cursor: pointer;
+  box-shadow: 3px 3px 0 var(--dark);
+  transition: transform 0.1s, box-shadow 0.1s;
+  text-transform: capitalize;
+  min-height: 48px;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+}
+
+.color-swatch:hover {
+  transform: translateY(-2px);
+  box-shadow: 3px 5px 0 var(--dark);
+}
+
+.color-swatch.active {
+  transform: translateY(-2px);
+  box-shadow: 3px 5px 0 var(--dark);
+  outline: 4px solid var(--dark);
+}
+
+/* --- Guessing Game Section --- */
+.guess-start {
+  text-align: center;
+  padding: 32px 0;
+}
+
+.guess-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+.guess-artwork {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  border: 4px solid var(--dark);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 340px;
+  min-height: 280px;
+}
+
+.guess-artwork img {
+  max-width: 240px;
+  width: 100%;
+  height: auto;
+}
+
+.guess-artwork img.silhouette {
+  filter: brightness(0);
+}
+
+.guess-artwork img.revealed {
+  filter: brightness(1);
+  animation: revealPokemon 0.4s ease;
+}
+
+@keyframes revealPokemon {
+  from { filter: brightness(0); transform: scale(0.9); }
+  to   { filter: brightness(1); transform: scale(1); }
+}
+
+.guess-choices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  width: 100%;
+  max-width: 500px;
+}
+
+.guess-btn {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.55rem;
+  background: var(--white);
+  color: var(--dark);
+  border: 3px solid var(--dark);
+  border-radius: 12px;
+  padding: 16px 12px;
+  cursor: pointer;
+  box-shadow: 3px 3px 0 var(--dark);
+  transition: transform 0.1s, box-shadow 0.1s, background 0.1s;
+  min-height: 64px;
+  line-height: 1.6;
+  text-transform: capitalize;
+}
+
+.guess-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 3px 5px 0 var(--dark);
+  background: #eef2ff;
+}
+
+.guess-btn:disabled {
+  cursor: default;
+  opacity: 0.7;
+}
+
+.guess-btn.correct {
+  background: #4CAF50;
+  color: var(--white);
+  border-color: #2e7d32;
+  box-shadow: 3px 3px 0 #2e7d32;
+  opacity: 1 !important;
+}
+
+.guess-btn.wrong {
+  background: #ffcccc;
+  border-color: var(--red);
+}
+
+.guess-result {
+  font-size: 0.65rem;
+  text-align: center;
+  padding: 16px 20px;
+  border-radius: var(--radius);
+  border: 3px solid;
+  width: 100%;
+  max-width: 500px;
+}
+
+.guess-result.correct {
+  background: #e8f5e9;
+  border-color: #4CAF50;
+  color: #2e7d32;
+}
+
+.guess-next-wrap {
+  text-align: center;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%       { transform: translateX(-8px); }
+  40%       { transform: translateX(8px); }
+  60%       { transform: translateX(-5px); }
+  80%       { transform: translateX(5px); }
+}
+
 /* --- Footer --- */
 footer {
   text-align: center;
@@ -691,5 +877,14 @@ footer {
   .nav-btn {
     padding: 12px 16px;
     font-size: 0.55rem;
+  }
+
+  .guess-choices {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .guess-btn {
+    font-size: 0.48rem;
+    padding: 14px 8px;
   }
 }

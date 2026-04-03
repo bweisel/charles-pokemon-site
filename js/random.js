@@ -71,6 +71,16 @@ function renderPokemon(data, species) {
   var flavor = species ? window.PokeAPI.getFlavorText(species) : '';
   document.getElementById('pokemon-flavor').textContent = flavor;
 
+  // Weaknesses (async, fills in after card renders)
+  document.getElementById('pokemon-weaknesses').innerHTML =
+    '<span style="font-size:0.45rem;color:#999">Loading...</span>';
+  var typeNames = (data.types || []).map(function (t) { return t.type.name; });
+  window.PokeAPI.getWeaknessChart(typeNames).then(function (chart) {
+    renderWeaknessChart(chart);
+  }).catch(function () {
+    document.getElementById('pokemon-weaknesses').innerHTML = '';
+  });
+
   // Stats
   var statsEl = document.getElementById('pokemon-stats');
   statsEl.innerHTML = '';
@@ -97,6 +107,42 @@ function renderPokemon(data, species) {
   if (window.innerWidth <= 600) {
     document.getElementById('pokemon-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
+}
+
+function renderWeaknessChart(chart) {
+  var el = document.getElementById('pokemon-weaknesses');
+  var html = '';
+
+  function typeBadge(t) {
+    return '<span class="type-badge" style="background:var(--type-' + t + ',#888)">' + t + '</span>';
+  }
+
+  if (chart.quadTo.length) {
+    html += '<div class="weakness-row">' +
+      '<span class="weakness-label quad-label">4x Weak!</span>' +
+      '<div class="type-badges">' + chart.quadTo.map(typeBadge).join('') + '</div></div>';
+  }
+  if (chart.weakTo.length) {
+    html += '<div class="weakness-row">' +
+      '<span class="weakness-label">Weak to</span>' +
+      '<div class="type-badges">' + chart.weakTo.map(typeBadge).join('') + '</div></div>';
+  }
+  if (chart.resistTo.length) {
+    html += '<div class="weakness-row">' +
+      '<span class="weakness-label">Resists</span>' +
+      '<div class="type-badges">' + chart.resistTo.map(function (t) {
+        return '<span class="type-badge resist-badge" style="background:var(--type-' + t + ',#888)">' + t + '</span>';
+      }).join('') + '</div></div>';
+  }
+  if (chart.immuneTo.length) {
+    html += '<div class="weakness-row">' +
+      '<span class="weakness-label">Immune</span>' +
+      '<div class="type-badges">' + chart.immuneTo.map(function (t) {
+        return '<span class="type-badge" style="background:#999">' + t + '</span>';
+      }).join('') + '</div></div>';
+  }
+
+  el.innerHTML = html || '<span style="font-size:0.45rem;color:#999">Normal vs all types!</span>';
 }
 
 window.loadRandomPokemon = async function () {

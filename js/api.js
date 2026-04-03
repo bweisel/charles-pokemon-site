@@ -33,6 +33,53 @@
     return fetchJSON(BASE + '/generation/' + genNumber);
   }
 
+  async function getType(typeName) {
+    return fetchJSON(BASE + '/type/' + typeName);
+  }
+
+  async function getColor(colorName) {
+    return fetchJSON(BASE + '/pokemon-color/' + colorName);
+  }
+
+  /* Compute combined weakness/resistance chart for a list of type names.
+     Returns { weakTo, quadTo, resistTo, immuneTo } — each an array of type name strings. */
+  async function getWeaknessChart(typeNames) {
+    var typeData = await Promise.all(typeNames.map(getType));
+    var multipliers = {};
+
+    // First pass: mark immunities (0x always wins)
+    typeData.forEach(function (td) {
+      td.damage_relations.no_damage_from.forEach(function (t) {
+        multipliers[t.name] = 0;
+      });
+    });
+
+    // Second pass: apply 2x and 0.5x, skip immune types
+    typeData.forEach(function (td) {
+      td.damage_relations.double_damage_from.forEach(function (t) {
+        if (multipliers[t.name] !== 0) {
+          multipliers[t.name] = (multipliers[t.name] || 1) * 2;
+        }
+      });
+      td.damage_relations.half_damage_from.forEach(function (t) {
+        if (multipliers[t.name] !== 0) {
+          multipliers[t.name] = (multipliers[t.name] || 1) * 0.5;
+        }
+      });
+    });
+
+    var weakTo = [], quadTo = [], resistTo = [], immuneTo = [];
+    Object.keys(multipliers).forEach(function (type) {
+      var m = multipliers[type];
+      if (m === 0)    immuneTo.push(type);
+      else if (m >= 4) quadTo.push(type);
+      else if (m >= 2) weakTo.push(type);
+      else if (m <= 0.5) resistTo.push(type);
+    });
+
+    return { weakTo: weakTo, quadTo: quadTo, resistTo: resistTo, immuneTo: immuneTo };
+  }
+
   async function getRandomPokemon() {
     var id = Math.floor(Math.random() * TOTAL_POKEMON) + 1;
     return getPokemon(id);
@@ -127,11 +174,15 @@
     getPokemonSpecies: getPokemonSpecies,
     getEvolutionChain: getEvolutionChain,
     getGeneration: getGeneration,
+    getType: getType,
+    getColor: getColor,
+    getWeaknessChart: getWeaknessChart,
     getRandomPokemon: getRandomPokemon,
     idFromUrl: idFromUrl,
     spriteUrl: spriteUrl,
     flattenChain: flattenChain,
     evolutionChainId: evolutionChainId,
-    getFlavorText: getFlavorText
+    getFlavorText: getFlavorText,
+    TOTAL_POKEMON: TOTAL_POKEMON
   };
 })();

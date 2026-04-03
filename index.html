@@ -39,6 +39,12 @@
     <button class="nav-btn" data-section="generation" onclick="showSection('generation')">
       📅 Eras
     </button>
+    <button class="nav-btn" data-section="colors" onclick="showSection('colors')">
+      🎨 Colors
+    </button>
+    <button class="nav-btn" data-section="guess" onclick="showSection('guess')">
+      ❓ Guess!
+    </button>
   </nav>
 
   <!-- LOADING OVERLAY -->
@@ -85,6 +91,10 @@
           </div>
         </div>
         <p class="flavor-text" id="pokemon-flavor"></p>
+        <div class="weakness-section">
+          <h4>Battle Info</h4>
+          <div id="pokemon-weaknesses"></div>
+        </div>
         <div class="stats-section">
           <h4>Stats</h4>
           <div id="pokemon-stats"></div>
@@ -139,6 +149,42 @@
     <div id="gen-error" class="error-msg hidden"></div>
   </section>
 
+  <!-- SECTION 4: COLORS BROWSER -->
+  <section id="section-colors" class="section hidden">
+    <div class="section-header">
+      <h2>Pokemon Colors!</h2>
+      <p>Pick a color and see all the Pokemon!</p>
+    </div>
+    <div id="color-swatches" class="color-swatches"></div>
+    <div id="color-grid" class="gen-grid"></div>
+    <div class="load-more-wrap">
+      <button class="btn-secondary hidden" id="color-load-more-btn" onclick="loadMoreColor()">Load More!</button>
+    </div>
+    <div id="color-error" class="error-msg hidden"></div>
+  </section>
+
+  <!-- SECTION 5: GUESSING GAME -->
+  <section id="section-guess" class="section hidden">
+    <div class="section-header">
+      <h2>Who's That Pokemon?!</h2>
+      <p>Look at the shadow and pick the right name!</p>
+    </div>
+    <div id="guess-start" class="guess-start">
+      <button class="btn-surprise" onclick="loadGuess()">▶ Start Guessing!</button>
+    </div>
+    <div id="guess-container" class="guess-container hidden">
+      <div class="guess-artwork">
+        <img id="guess-img" src="" alt="Mystery Pokemon">
+      </div>
+      <div id="guess-choices" class="guess-choices"></div>
+      <div id="guess-result" class="guess-result hidden"></div>
+      <div class="guess-next-wrap">
+        <button class="btn-surprise hidden" id="guess-next-btn" onclick="loadGuess()">▶ Next Pokemon!</button>
+      </div>
+    </div>
+    <div id="guess-error" class="error-msg hidden"></div>
+  </section>
+
   <!-- FOOTER -->
   <footer>
     <p>Powered by <a href="https://pokeapi.co" target="_blank">PokeAPI</a> &mdash; Made with ❤️ for Pokemon fans!</p>
@@ -148,6 +194,8 @@
   <script src="js/random.js"></script>
   <script src="js/evolution.js"></script>
   <script src="js/generation.js"></script>
+  <script src="js/colors.js"></script>
+  <script src="js/guess.js"></script>
 
   <script>
     // Section navigation
@@ -165,6 +213,12 @@
       if (name === 'generation' && !window._genLoaded) {
         window._genLoaded = true;
         loadGeneration(1);
+      }
+
+      // Auto-load guess game the first time Guess tab is opened
+      if (name === 'guess' && !window._guessLoaded) {
+        window._guessLoaded = true;
+        loadGuess();
       }
     }
 
