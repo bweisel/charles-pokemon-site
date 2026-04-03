@@ -853,6 +853,10 @@ footer {
 
 /* --- Responsive --- */
 @media (max-width: 600px) {
+  nav {
+    flex-wrap: nowrap;
+  }
+
   .pokemon-card {
     grid-template-columns: 1fr;
   }
@@ -880,8 +884,11 @@ footer {
   }
 
   .nav-btn {
-    padding: 12px 16px;
-    font-size: 0.55rem;
+    flex: 1;
+    padding: 10px 4px;
+    font-size: 0.48rem;
+    min-height: 48px;
+    text-align: center;
   }
 
   .guess-choices {
