@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pokemon Explorer!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-inner">
+      <div class="header-logo">
+        <svg class="pokeball-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="50" cy="50" r="48" fill="white" stroke="#333" stroke-width="4"/>
+          <path d="M2 50 Q2 2 50 2 Q98 2 98 50Z" fill="#FF0000"/>
+          <rect x="0" y="46" width="100" height="8" fill="#333"/>
+          <circle cx="50" cy="50" r="12" fill="white" stroke="#333" stroke-width="4"/>
+          <circle cx="50" cy="50" r="6" fill="white"/>
+        </svg>
+        <h1>Pokemon Explorer!</h1>
+      </div>
+      <p class="header-sub">Discover, Explore, and Learn!</p>
+    </div>
+  </header>
+
+  <!-- NAVIGATION -->
+  <nav>
+    <button class="nav-btn active" data-section="random" onclick="showSection('random')">
+      ⭐ Random
+    </button>
+    <button class="nav-btn" data-section="evolution" onclick="showSection('evolution')">
+      🔄 Evolutions
+    </button>
+    <button class="nav-btn" data-section="generation" onclick="showSection('generation')">
+      📅 Eras
+    </button>
+  </nav>
+
+  <!-- LOADING OVERLAY -->
+  <div id="loading" class="loading-overlay hidden">
+    <div class="loading-inner">
+      <svg class="pokeball-spin" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="50" cy="50" r="48" fill="white" stroke="#333" stroke-width="4"/>
+        <path d="M2 50 Q2 2 50 2 Q98 2 98 50Z" fill="#FF0000"/>
+        <rect x="0" y="46" width="100" height="8" fill="#333"/>
+        <circle cx="50" cy="50" r="12" fill="white" stroke="#333" stroke-width="4"/>
+        <circle cx="50" cy="50" r="6" fill="white"/>
+      </svg>
+      <p>Loading...</p>
+    </div>
+  </div>
+
+  <!-- SECTION 1: RANDOM POKEMON -->
+  <section id="section-random" class="section active">
+    <div class="section-header">
+      <h2>Random Pokemon!</h2>
+      <p>Press the button to discover a Pokemon!</p>
+    </div>
+    <div class="random-controls">
+      <button class="btn-surprise" id="surprise-btn" onclick="loadRandomPokemon()">
+        ⭐ Surprise Me! ⭐
+      </button>
+    </div>
+    <div id="pokemon-card" class="pokemon-card hidden">
+      <div class="pokemon-artwork">
+        <img id="pokemon-img" src="" alt="Pokemon artwork">
+      </div>
+      <div class="pokemon-info">
+        <div class="pokemon-number" id="pokemon-number">#000</div>
+        <h3 class="pokemon-name" id="pokemon-name">Pokemon Name</h3>
+        <div class="type-badges" id="pokemon-types"></div>
+        <div class="pokemon-details">
+          <div class="detail-item">
+            <span class="detail-label">Height</span>
+            <span id="pokemon-height">—</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Weight</span>
+            <span id="pokemon-weight">—</span>
+          </div>
+        </div>
+        <p class="flavor-text" id="pokemon-flavor"></p>
+        <div class="stats-section">
+          <h4>Stats</h4>
+          <div id="pokemon-stats"></div>
+        </div>
+        <button class="btn-secondary" id="see-evolution-btn" onclick="loadEvolutionFromRandom()">
+          🔄 See Evolution Chain
+        </button>
+      </div>
+    </div>
+    <div id="random-error" class="error-msg hidden"></div>
+  </section>
+
+  <!-- SECTION 2: EVOLUTION CHAINS -->
+  <section id="section-evolution" class="section hidden">
+    <div class="section-header">
+      <h2>Evolution Chains!</h2>
+      <p>See how Pokemon grow and change!</p>
+    </div>
+    <div class="evo-controls">
+      <div class="search-bar">
+        <input type="text" id="evo-search" placeholder="Type a Pokemon name..." onkeydown="if(event.key==='Enter') searchEvolution()">
+        <button class="btn-go" onclick="searchEvolution()">Go!</button>
+      </div>
+      <button class="btn-secondary" onclick="loadRandomEvolution()">🎲 Random Chain</button>
+    </div>
+    <div id="evo-chain-container" class="evo-chain-container hidden"></div>
+    <div id="evo-error" class="error-msg hidden"></div>
+  </section>
+
+  <!-- SECTION 3: GENERATION BROWSER -->
+  <section id="section-generation" class="section hidden">
+    <div class="section-header">
+      <h2>Pokemon Eras!</h2>
+      <p>Explore when different Pokemon were introduced!</p>
+    </div>
+    <div class="gen-tabs" id="gen-tabs">
+      <button class="gen-tab active" data-gen="1" onclick="loadGeneration(1)">Gen 1<br><small>Kanto</small></button>
+      <button class="gen-tab" data-gen="2" onclick="loadGeneration(2)">Gen 2<br><small>Johto</small></button>
+      <button class="gen-tab" data-gen="3" onclick="loadGeneration(3)">Gen 3<br><small>Hoenn</small></button>
+      <button class="gen-tab" data-gen="4" onclick="loadGeneration(4)">Gen 4<br><small>Sinnoh</small></button>
+      <button class="gen-tab" data-gen="5" onclick="loadGeneration(5)">Gen 5<br><small>Unova</small></button>
+      <button class="gen-tab" data-gen="6" onclick="loadGeneration(6)">Gen 6<br><small>Kalos</small></button>
+      <button class="gen-tab" data-gen="7" onclick="loadGeneration(7)">Gen 7<br><small>Alola</small></button>
+      <button class="gen-tab" data-gen="8" onclick="loadGeneration(8)">Gen 8<br><small>Galar</small></button>
+      <button class="gen-tab" data-gen="9" onclick="loadGeneration(9)">Gen 9<br><small>Paldea</small></button>
+    </div>
+    <div id="gen-info" class="gen-info"></div>
+    <div id="gen-grid" class="gen-grid"></div>
+    <div class="load-more-wrap">
+      <button class="btn-secondary hidden" id="load-more-btn" onclick="loadMoreGeneration()">Load More!</button>
+    </div>
+    <div id="gen-error" class="error-msg hidden"></div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>Powered by <a href="https://pokeapi.co" target="_blank">PokeAPI</a> &mdash; Made with ❤️ for Pokemon fans!</p>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/random.js"></script>
+  <script src="js/evolution.js"></script>
+  <script src="js/generation.js"></script>
+
+  <script>
+    // Section navigation
+    function showSection(name) {
+      document.querySelectorAll('.section').forEach(s => {
+        s.classList.add('hidden');
+        s.classList.remove('active');
+      });
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('section-' + name).classList.remove('hidden');
+      document.getElementById('section-' + name).classList.add('active');
+      document.querySelector('[data-section="' + name + '"]').classList.add('active');
+
+      // Auto-load generation 1 the first time Eras tab is opened
+      if (name === 'generation' && !window._genLoaded) {
+        window._genLoaded = true;
+        loadGeneration(1);
+      }
+    }
+
+    function showLoading() {
+      document.getElementById('loading').classList.remove('hidden');
+    }
+    function hideLoading() {
+      document.getElementById('loading').classList.add('hidden');
+    }
+
+    // Global entry point used by Evolution and Generation sections
+    window.loadPokemon = async function(idOrName) {
+      showSection('random');
+      showLoading();
+      try {
+        const data = await window.PokeAPI.getPokemon(idOrName);
+        const species = await window.PokeAPI.getPokemonSpecies(data.id);
+        renderPokemon(data, species);
+      } catch (e) {
+        showRandomError('Could not load that Pokemon. Try another!');
+      } finally {
+        hideLoading();
+      }
+    };
+  </script>
+</body>
+</html>
