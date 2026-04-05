@@ -27,8 +27,12 @@ function buildEvoNode(name, id, trigger) {
   nameEl.className = 'evo-node-name';
   nameEl.textContent = name.replace(/-/g, ' ').replace(/\b\w/g, function (c) { return c.toUpperCase(); });
 
+  var speakBtn = window.PokeAPI.createSpeakButton(name);
+  speakBtn.classList.add('btn-speak--evo');
+
   node.appendChild(img);
   node.appendChild(nameEl);
+  node.appendChild(speakBtn);
 
   if (trigger) {
     var triggerEl = document.createElement('div');

@@ -64,7 +64,10 @@ function renderColorBatch() {
     card.innerHTML =
       '<img src="' + window.PokeAPI.spriteUrl(id) + '" alt="' + species.name + '" loading="lazy">' +
       '<div class="gen-card-number">#' + String(id).padStart(4, '0') + '</div>' +
-      '<div class="gen-card-name">' + species.name.replace(/-/g, ' ') + '</div>';
+      '<div class="gen-card-name">' + species.name.replace(/-/g, ' ').replace(/\b\w/g, function (c) { return c.toUpperCase(); }) + '</div>';
+    var speakBtn = window.PokeAPI.createSpeakButton(species.name);
+    speakBtn.classList.add('btn-speak--card');
+    card.appendChild(speakBtn);
     grid.appendChild(card);
   });
 

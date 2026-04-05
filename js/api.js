@@ -169,6 +169,42 @@
     return en.flavor_text.replace(/\f|\n/g, ' ').replace(/\s+/g, ' ').trim();
   }
 
+  /* Create a speak button that pronounces the Pokemon's name via Web Speech API.
+     rawName: the hyphenated API name (e.g. "mr-mime") */
+  function createSpeakButton(rawName) {
+    var formattedName = rawName
+      .replace(/-/g, ' ')
+      .replace(/\b\w/g, function (c) { return c.toUpperCase(); });
+
+    var btn = document.createElement('button');
+    btn.className = 'btn-speak';
+    btn.title = 'Hear the name!';
+    btn.setAttribute('aria-label', 'Hear ' + formattedName);
+    btn.textContent = '🔊';
+
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation(); // prevent grid card navigation on tap
+      if (!window.speechSynthesis) return;
+      window.speechSynthesis.cancel();
+      var utterance = new SpeechSynthesisUtterance(formattedName);
+      utterance.rate  = 0.9;
+      utterance.pitch = 1.2;
+      btn.classList.add('speaking');
+      btn.textContent = '🔉';
+      utterance.onend = function () {
+        btn.classList.remove('speaking');
+        btn.textContent = '🔊';
+      };
+      setTimeout(function () { // safety fallback reset
+        btn.classList.remove('speaking');
+        btn.textContent = '🔊';
+      }, 4000);
+      window.speechSynthesis.speak(utterance);
+    });
+
+    return btn;
+  }
+
   window.PokeAPI = {
     getPokemon: getPokemon,
     getPokemonSpecies: getPokemonSpecies,
@@ -183,6 +219,7 @@
     flattenChain: flattenChain,
     evolutionChainId: evolutionChainId,
     getFlavorText: getFlavorText,
+    createSpeakButton: createSpeakButton,
     TOTAL_POKEMON: TOTAL_POKEMON
   };
 })();

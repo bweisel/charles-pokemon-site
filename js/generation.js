@@ -99,9 +99,13 @@ function renderNextBatch() {
       .replace(/-/g, ' ')
       .replace(/\b\w/g, function (c) { return c.toUpperCase(); });
 
+    var speakBtn = window.PokeAPI.createSpeakButton(pokemon.name);
+    speakBtn.classList.add('btn-speak--card');
+
     card.appendChild(img);
     card.appendChild(numEl);
     card.appendChild(nameEl);
+    card.appendChild(speakBtn);
     grid.appendChild(card);
   });
 

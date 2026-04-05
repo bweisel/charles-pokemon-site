@@ -40,8 +40,17 @@ function renderPokemon(data, species) {
   document.getElementById('pokemon-number').textContent = '#' + String(data.id).padStart(4, '0');
 
   // Name (capitalize)
-  document.getElementById('pokemon-name').textContent =
+  var nameEl = document.getElementById('pokemon-name');
+  nameEl.textContent =
     data.name.replace(/-/g, ' ').replace(/\b\w/g, function (c) { return c.toUpperCase(); });
+
+  // Speak button
+  var oldSpeakBtn = document.getElementById('speak-btn-random');
+  if (oldSpeakBtn) oldSpeakBtn.remove();
+  var speakBtn = window.PokeAPI.createSpeakButton(data.name);
+  speakBtn.id = 'speak-btn-random';
+  speakBtn.classList.add('btn-speak--inline');
+  nameEl.appendChild(speakBtn);
 
   // Artwork
   var imgEl = document.getElementById('pokemon-img');

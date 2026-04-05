@@ -65,12 +65,21 @@ window.loadGuess = async function () {
     var btnsEl = document.getElementById('guess-choices');
     btnsEl.innerHTML = '';
     choices.forEach(function (name) {
+      var wrapper = document.createElement('div');
+      wrapper.className = 'guess-choice';
+
       var btn = document.createElement('button');
       btn.className = 'guess-btn';
       btn.textContent = formatGuestName(name);
       btn.dataset.name = name;
       btn.onclick = function () { handleGuess(btn, name); };
-      btnsEl.appendChild(btn);
+
+      var speakBtn = window.PokeAPI.createSpeakButton(name);
+      speakBtn.classList.add('btn-speak--guess');
+
+      wrapper.appendChild(btn);
+      wrapper.appendChild(speakBtn);
+      btnsEl.appendChild(wrapper);
     });
 
     startEl.classList.add('hidden');
