@@ -19,6 +19,7 @@ Single-page app with tab-based section switching. All sections coexist in the DO
 - `index.html` — HTML shell, navigation, and `showSection()` routing logic
 - `css/styles.css` — All styles, CSS custom properties for type colors, responsive breakpoints, and animations
 - `js/api.js` — PokeAPI wrapper exposed as `window.PokeAPI`; all fetch calls go through here
+- `js/search.js` — Global autocomplete search bar (below the nav, works from any tab)
 - `js/random.js` — Random Pokémon viewer with stats and weaknesses
 - `js/evolution.js` — Evolution chain browser
 - `js/generation.js` — Browse by generation with pagination
@@ -34,6 +35,8 @@ Single-page app with tab-based section switching. All sections coexist in the DO
 **Pagination**: Generation and color sections batch 30 Pokémon at a time using an offset variable (`_genOffset`, `_colorBatchOffset`) and a "Load More" button.
 
 **Cross-section navigation**: The Random section saves the current species to `_currentPokemonSpecies`; "See Evolution Chain" uses this to jump to the Evolution section. Evolution chain nodes link back to the Random section.
+
+**Global search (`search.js`)**: Fetches the full name list (`getAllPokemon()`, one request, cached) on first focus, then filters locally — prefix matches ranked before substring matches, numeric queries match Pokédex numbers. Selecting a suggestion calls `window.loadPokemon()`, which renders the card in the Random section. Suggestion clicks use `mousedown` so they beat the input's blur event.
 
 **Web Speech API**: `createSpeakButton()` in `api.js` returns a reusable 🔊 button that uses `SpeechSynthesisUtterance` to pronounce Pokémon names.
 

@@ -80,6 +80,14 @@
     return { weakTo: weakTo, quadTo: quadTo, resistTo: resistTo, immuneTo: immuneTo };
   }
 
+  /* Full list of all Pokemon as { name, id } — one request, cached for the session */
+  async function getAllPokemon() {
+    var data = await fetchJSON(BASE + '/pokemon?limit=' + TOTAL_POKEMON);
+    return data.results.map(function (r) {
+      return { name: r.name, id: idFromUrl(r.url) };
+    });
+  }
+
   async function getRandomPokemon() {
     var id = Math.floor(Math.random() * TOTAL_POKEMON) + 1;
     return getPokemon(id);
@@ -213,6 +221,7 @@
     getType: getType,
     getColor: getColor,
     getWeaknessChart: getWeaknessChart,
+    getAllPokemon: getAllPokemon,
     getRandomPokemon: getRandomPokemon,
     idFromUrl: idFromUrl,
     spriteUrl: spriteUrl,

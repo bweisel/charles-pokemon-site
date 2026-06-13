@@ -47,6 +47,17 @@
     </button>
   </nav>
 
+  <!-- GLOBAL SEARCH -->
+  <div class="global-search-wrap">
+    <div class="global-search">
+      <span class="search-icon" aria-hidden="true">🔍</span>
+      <input type="text" id="global-search-input" placeholder="Search any Pokemon..."
+             autocomplete="off" spellcheck="false"
+             aria-label="Search Pokemon by name or number">
+      <div id="search-suggestions" class="search-suggestions hidden" role="listbox"></div>
+    </div>
+  </div>
+
   <!-- LOADING OVERLAY -->
   <div id="loading" class="loading-overlay hidden">
     <div class="loading-inner">
@@ -191,6 +202,7 @@
   </footer>
 
   <script src="js/api.js"></script>
+  <script src="js/search.js"></script>
   <script src="js/random.js"></script>
   <script src="js/evolution.js"></script>
   <script src="js/generation.js"></script>

@@ -12,6 +12,8 @@ A retro-styled, browser-based Pokémon encyclopedia powered by [PokéAPI](https:
 | 🎨 **Colors** | Filter Pokémon by their official PokéAPI color classification |
 | ❓ **Guess!** | "Who's That Pokémon?" silhouette quiz — pick the right name from four choices |
 
+Plus a **global search bar** (below the nav, available from every tab) with live autocomplete — search by name or Pokédex number and jump straight to any Pokémon's full card.
+
 ## Running locally
 
 ```bash
@@ -32,6 +34,7 @@ pokemon-site/
 │   └── styles.css      # All styling (design tokens, type colors, animations)
 └── js/
     ├── api.js          # PokeAPI client (caching, weakness calc, speech)
+    ├── search.js       # Global autocomplete search bar
     ├── random.js       # Random Pokémon section logic
     ├── evolution.js    # Evolution chain section logic
     ├── generation.js   # Era/generation browser logic
