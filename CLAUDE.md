@@ -20,6 +20,7 @@ Single-page app with tab-based section switching. All sections coexist in the DO
 - `css/styles.css` — All styles, CSS custom properties for type colors, responsive breakpoints, and animations
 - `js/api.js` — PokeAPI wrapper exposed as `window.PokeAPI`; all fetch calls go through here
 - `js/search.js` — Global autocomplete search bar (below the nav, works from any tab)
+- `js/favorites.js` — "My Pokemon" collection persisted to `localStorage`
 - `js/random.js` — Random Pokémon viewer with stats and weaknesses
 - `js/evolution.js` — Evolution chain browser
 - `js/generation.js` — Browse by generation with pagination
@@ -37,6 +38,8 @@ Single-page app with tab-based section switching. All sections coexist in the DO
 **Cross-section navigation**: The Random section saves the current species to `_currentPokemonSpecies`; "See Evolution Chain" uses this to jump to the Evolution section. Evolution chain nodes link back to the Random section.
 
 **Global search (`search.js`)**: Fetches the full name list (`getAllPokemon()`, one request, cached) on first focus, then filters locally — prefix matches ranked before substring matches, numeric queries match Pokédex numbers. Selecting a suggestion calls `window.loadPokemon()`, which renders the card in the Random section. Suggestion clicks use `mousedown` so they beat the input's blur event.
+
+**Favorites (`favorites.js`)**: IIFE exposes `window.Favorites`. The collection is an array of `{ id, name }` persisted to `localStorage` under `pokemon-explorer-favorites` (reads/writes are wrapped in try/catch so the in-memory list still works if storage is unavailable). `createFavoriteButton(id, name)` returns a self-updating ☆/★ toggle (used inline on the Random card); the "My Pokemon" tab re-renders on every visit via `renderFavorites()`, and toggles live-update it when `window._favsActive` is set. A `#fav-count` badge in the nav button tracks the count.
 
 **Web Speech API**: `createSpeakButton()` in `api.js` returns a reusable 🔊 button that uses `SpeechSynthesisUtterance` to pronounce Pokémon names.
 

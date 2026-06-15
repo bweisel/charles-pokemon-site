@@ -11,6 +11,7 @@ A retro-styled, browser-based Pokémon encyclopedia powered by [PokéAPI](https:
 | 📅 **Eras** | Browse all Pokémon by generation (Gen 1–9 / Kanto–Paldea), paginated in batches of 30 |
 | 🎨 **Colors** | Filter Pokémon by their official PokéAPI color classification |
 | ❓ **Guess!** | "Who's That Pokémon?" silhouette quiz — pick the right name from four choices |
+| ❤️ **Faves** | Your saved "My Pokemon" collection — tap the ☆ on any Pokémon to add it; persists across visits |
 
 Plus a **global search bar** (below the nav, available from every tab) with live autocomplete — search by name or Pokédex number and jump straight to any Pokémon's full card.
 
@@ -35,6 +36,7 @@ pokemon-site/
 └── js/
     ├── api.js          # PokeAPI client (caching, weakness calc, speech)
     ├── search.js       # Global autocomplete search bar
+    ├── favorites.js    # "My Pokemon" collection (localStorage)
     ├── random.js       # Random Pokémon section logic
     ├── evolution.js    # Evolution chain section logic
     ├── generation.js   # Era/generation browser logic

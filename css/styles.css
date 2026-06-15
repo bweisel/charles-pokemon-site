@@ -1046,6 +1046,117 @@ footer {
   margin-top: 4px;
 }
 
+/* --- Favorite (☆) Toggle Button --- */
+.btn-fav {
+  /* Use a system font (NOT Press Start 2P) so the ☆/★ glyph renders
+     full-size and properly centered. */
+  font-family: 'Segoe UI Symbol', 'Apple Color Emoji', sans-serif;
+  font-size: 1.5rem;
+  line-height: 1;
+  background: #fff8e1;
+  border: 3px solid var(--dark);
+  border-radius: 50%;
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  flex-shrink: 0;
+  cursor: pointer;
+  color: #e0a800;
+  box-shadow: 2px 2px 0 var(--dark);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  transition: transform 0.1s, box-shadow 0.1s, color 0.1s, background 0.1s;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn-fav:hover {
+  transform: translateY(-2px) scale(1.08);
+  box-shadow: 2px 4px 0 var(--dark);
+  background: var(--yellow);
+}
+
+.btn-fav:active {
+  transform: translateY(1px) scale(0.95);
+  box-shadow: 1px 1px 0 var(--dark);
+}
+
+.btn-fav.active {
+  background: var(--yellow);
+  color: #ff8c00;
+  text-shadow: 0 1px 1px rgba(0,0,0,0.25);
+  animation: favPop 0.3s ease;
+}
+
+@keyframes favPop {
+  0%   { transform: scale(1); }
+  50%  { transform: scale(1.35) rotate(-12deg); }
+  100% { transform: scale(1); }
+}
+
+/* --- Nav favorites count --- */
+.fav-count {
+  font-size: 0.5rem;
+  opacity: 0.85;
+}
+
+/* --- Favorites grid remove button --- */
+.gen-card { position: relative; }
+
+.fav-remove {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  z-index: 2;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.5rem;
+  line-height: 1;
+  background: var(--white);
+  color: var(--red);
+  border: 2px solid var(--dark);
+  border-radius: 50%;
+  width: 22px;
+  height: 22px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  box-shadow: 1px 1px 0 var(--dark);
+  transition: transform 0.1s, background 0.1s, color 0.1s;
+}
+
+.fav-remove:hover {
+  background: var(--red);
+  color: var(--white);
+  transform: scale(1.15);
+}
+
+/* --- Favorites empty state --- */
+.fav-empty {
+  text-align: center;
+  background: var(--card-bg);
+  border: 4px dashed var(--dark);
+  border-radius: var(--radius);
+  padding: 40px 24px;
+  animation: fadeInUp 0.25s ease;
+}
+
+.fav-empty p {
+  font-size: 0.7rem;
+  color: var(--blue);
+  margin-bottom: 12px;
+}
+
+.fav-empty .fav-empty-hint {
+  font-size: 0.55rem;
+  color: #888;
+  line-height: 1.8;
+  margin-bottom: 24px;
+}
+
 /* --- Responsive --- */
 @media (max-width: 600px) {
   nav {

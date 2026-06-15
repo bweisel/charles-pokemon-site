@@ -45,6 +45,9 @@
     <button class="nav-btn" data-section="guess" onclick="showSection('guess')">
       ❓ Guess!
     </button>
+    <button class="nav-btn" data-section="favorites" onclick="showSection('favorites')">
+      ❤️ Faves <span id="fav-count" class="fav-count"></span>
+    </button>
   </nav>
 
   <!-- GLOBAL SEARCH -->
@@ -196,6 +199,20 @@
     <div id="guess-error" class="error-msg hidden"></div>
   </section>
 
+  <!-- SECTION 6: FAVORITES -->
+  <section id="section-favorites" class="section hidden">
+    <div class="section-header">
+      <h2>My Pokemon!</h2>
+      <p>Your saved collection — tap the ☆ on any Pokemon to add it!</p>
+    </div>
+    <div id="fav-empty" class="fav-empty hidden">
+      <p>No Pokemon saved yet!</p>
+      <p class="fav-empty-hint">Find a Pokemon and tap the ☆ star to start your collection.</p>
+      <button class="btn-secondary" onclick="showSection('random')">⭐ Discover Pokemon!</button>
+    </div>
+    <div id="fav-grid" class="gen-grid"></div>
+  </section>
+
   <!-- FOOTER -->
   <footer>
     <p>Powered by <a href="https://pokeapi.co" target="_blank">PokeAPI</a> &mdash; Made with ❤️ for Pokemon fans!</p>
@@ -203,6 +220,7 @@
 
   <script src="js/api.js"></script>
   <script src="js/search.js"></script>
+  <script src="js/favorites.js"></script>
   <script src="js/random.js"></script>
   <script src="js/evolution.js"></script>
   <script src="js/generation.js"></script>
@@ -232,6 +250,10 @@
         window._guessLoaded = true;
         loadGuess();
       }
+
+      // Favorites re-render on every visit (collection can change anytime)
+      window._favsActive = (name === 'favorites');
+      if (name === 'favorites') renderFavorites();
     }
 
     function showLoading() {

@@ -52,6 +52,15 @@ function renderPokemon(data, species) {
   speakBtn.classList.add('btn-speak--inline');
   nameEl.appendChild(speakBtn);
 
+  // Favorite (☆) toggle
+  var oldFavBtn = document.getElementById('fav-btn-random');
+  if (oldFavBtn) oldFavBtn.remove();
+  if (window.Favorites) {
+    var favBtn = window.Favorites.createFavoriteButton(data.id, data.name);
+    favBtn.id = 'fav-btn-random';
+    nameEl.appendChild(favBtn);
+  }
+
   // Artwork
   var imgEl = document.getElementById('pokemon-img');
   var artwork = data.sprites &&
